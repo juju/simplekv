@@ -33,17 +33,11 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-    - uses: actions/checkout@v2.4.0
-    - uses: actions/setup-go@v2.1.4
+    - uses: actions/checkout@v4
+    - uses: actions/setup-go@v5
       with:
         go-version: ${{ matrix.go }}
-        stable: false
-    - uses: actions/cache@v2.1.6
-      with:
-        path: ~/go/pkg/mod
-        key: ubuntu-go-${{ hashFiles('**/go.sum') }}
-        restore-keys: |
-          ubuntu-go-
+        cache: true
     - name: Install dependencies
       run: |
         apt-get update -y
