@@ -103,6 +103,9 @@ func (s *kvStore) Set(ctx context.Context, key string, value []byte, expire time
 // set is like Set except that it operates on a general queryer value.
 // If insertOnly is true, the value will only be set if the key doesn't exist.
 func (s *kvStore) set(ctx context.Context, q queryer, key string, value []byte, expire time.Time, insertOnly bool) error {
+	if value == nil {
+		value = []byte{}
+	}
 	_, err := s.driver.exec(ctx, q, tmplInsertKeyValue, &keyValueParams{
 		argBuilder: s.driver.argBuilderFunc(),
 		TableName:  s.tableName,
