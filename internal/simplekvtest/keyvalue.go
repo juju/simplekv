@@ -68,6 +68,16 @@ func (s *suite) TestSet(c *qt.C) {
 	c.Assert(string(result), qt.Equals, "test-value-2")
 }
 
+func (s *suite) TestSetNilValue(c *qt.C) {
+	ctx := s.ctx
+	err := s.kv.Set(ctx, "test-key", nil, time.Time{})
+	c.Assert(err, qt.Equals, nil)
+
+	result, err := s.kv.Get(ctx, "test-key")
+	c.Assert(err, qt.Equals, nil)
+	c.Assert(result, qt.DeepEquals, []byte{})
+}
+
 func (s *suite) TestGetNotFound(c *qt.C) {
 	ctx := s.ctx
 	_, err := s.kv.Get(ctx, "test-not-there-key")
