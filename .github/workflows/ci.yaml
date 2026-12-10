@@ -8,10 +8,6 @@ jobs:
       matrix:
         go: ['1.15', '1.16']
     runs-on: ubuntu-latest
-    container:
-      image: ubuntu
-      volumes:
-      - /etc/ssl/certs:/etc/ssl/certs
     services:
       postgres:
         image: postgres
@@ -32,21 +28,19 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+        ports:
+          - 27017:27017
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-go@v5
       with:
         go-version: ${{ matrix.go }}
         cache: true
-    - name: Install dependencies
-      run: |
-        apt-get update -y
-        apt-get install -y gcc
     - name: Build and Test
       run: go test -mod readonly ./...
       env:
-        MGOCONNECTIONSTRING: mongo
-        PGHOST: postgres
+        MGOCONNECTIONSTRING: localhost
+        PGHOST: localhost
         PGPASSWORD: password
         PGSSLMODE: disable
         PGUSER: postgres
